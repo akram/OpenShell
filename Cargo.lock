@@ -2015,7 +2015,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3197,7 +3197,7 @@ version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "82cb6a9f675da968c63b6208c641b9dca58fc0133ae53375736b1767b0cab8bd"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -4139,7 +4139,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -5735,7 +5735,7 @@ dependencies = [
 [[package]]
 name = "pageant"
 version = "0.2.5"
-source = "git+https://github.com/akram/russh?branch=feat%2Foptional-openssl-gcm-backend#0323a7f635141c52b71881f27d1d90c088b04e0c"
+source = "git+https://github.com/akram/russh?branch=feat%2Foptional-openssl-gcm-backend#1d8b2151d5cf5b300e133a62254f8549a9079033"
 dependencies = [
  "base16ct",
  "byteorder",
@@ -6490,7 +6490,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -7004,7 +7004,7 @@ dependencies = [
 [[package]]
 name = "russh"
 version = "0.65.2"
-source = "git+https://github.com/akram/russh?branch=feat%2Foptional-openssl-gcm-backend#0323a7f635141c52b71881f27d1d90c088b04e0c"
+source = "git+https://github.com/akram/russh?branch=feat%2Foptional-openssl-gcm-backend#1d8b2151d5cf5b300e133a62254f8549a9079033"
 dependencies = [
  "aes",
  "aws-lc-rs",
@@ -7039,6 +7039,7 @@ dependencies = [
  "ml-kem",
  "num-bigint 0.5.1",
  "openssl",
+ "openssl-sys",
  "p256",
  "p384",
  "p521",
@@ -7071,7 +7072,7 @@ dependencies = [
 [[package]]
 name = "russh-cryptovec"
 version = "0.62.0"
-source = "git+https://github.com/akram/russh?branch=feat%2Foptional-openssl-gcm-backend#0323a7f635141c52b71881f27d1d90c088b04e0c"
+source = "git+https://github.com/akram/russh?branch=feat%2Foptional-openssl-gcm-backend#1d8b2151d5cf5b300e133a62254f8549a9079033"
 dependencies = [
  "log",
  "nix 0.31.4",
@@ -7102,7 +7103,7 @@ dependencies = [
 [[package]]
 name = "russh-util"
 version = "0.52.0"
-source = "git+https://github.com/akram/russh?branch=feat%2Foptional-openssl-gcm-backend#0323a7f635141c52b71881f27d1d90c088b04e0c"
+source = "git+https://github.com/akram/russh?branch=feat%2Foptional-openssl-gcm-backend#1d8b2151d5cf5b300e133a62254f8549a9079033"
 dependencies = [
  "chrono",
  "tokio",
@@ -7169,7 +7170,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -7242,7 +7243,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -7824,7 +7825,7 @@ checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
 [[package]]
 name = "sqlx"
 version = "0.9.0"
-source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#1176314251f8268e38af2451f7e2e2b25b59a3d3"
+source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#2c145941c3eae473be4533e8efe721a0309c3e02"
 dependencies = [
  "sqlx-core 0.9.0",
  "sqlx-macros",
@@ -7836,7 +7837,7 @@ dependencies = [
 [[package]]
 name = "sqlx-core"
 version = "0.9.0"
-source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#1176314251f8268e38af2451f7e2e2b25b59a3d3"
+source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#2c145941c3eae473be4533e8efe721a0309c3e02"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -7901,7 +7902,7 @@ dependencies = [
 [[package]]
 name = "sqlx-macros"
 version = "0.9.0"
-source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#1176314251f8268e38af2451f7e2e2b25b59a3d3"
+source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#2c145941c3eae473be4533e8efe721a0309c3e02"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7913,7 +7914,7 @@ dependencies = [
 [[package]]
 name = "sqlx-macros-core"
 version = "0.9.0"
-source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#1176314251f8268e38af2451f7e2e2b25b59a3d3"
+source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#2c145941c3eae473be4533e8efe721a0309c3e02"
 dependencies = [
  "cfg-if",
  "dotenvy",
@@ -7938,7 +7939,7 @@ dependencies = [
 [[package]]
 name = "sqlx-mysql"
 version = "0.9.0"
-source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#1176314251f8268e38af2451f7e2e2b25b59a3d3"
+source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#2c145941c3eae473be4533e8efe721a0309c3e02"
 dependencies = [
  "bitflags 2.13.2",
  "byteorder",
@@ -7963,7 +7964,7 @@ dependencies = [
 [[package]]
 name = "sqlx-postgres"
 version = "0.9.0"
-source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#1176314251f8268e38af2451f7e2e2b25b59a3d3"
+source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#2c145941c3eae473be4533e8efe721a0309c3e02"
 dependencies = [
  "atoi",
  "base64 0.22.1",
@@ -7983,6 +7984,7 @@ dependencies = [
  "md-5",
  "memchr",
  "openssl",
+ "openssl-sys",
  "rand 0.10.4",
  "serde",
  "serde_json",
@@ -7999,7 +8001,7 @@ dependencies = [
 [[package]]
 name = "sqlx-sqlite"
 version = "0.9.0"
-source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#1176314251f8268e38af2451f7e2e2b25b59a3d3"
+source = "git+https://github.com/akram/sqlx?branch=feat%2Fopenssl-md5-password#2c145941c3eae473be4533e8efe721a0309c3e02"
 dependencies = [
  "atoi",
  "flume",
@@ -8022,7 +8024,7 @@ dependencies = [
 [[package]]
 name = "ssh-cipher"
 version = "0.3.0"
-source = "git+https://github.com/akram/rust-ssh-key?branch=feat%2Fopenssl-pkcs8-and-keygen#b53af4a7a3ab6321523fe2073aaf723c6f829f96"
+source = "git+https://github.com/akram/rust-ssh-key?branch=feat%2Fopenssl-pkcs8-and-keygen#d032642a2e8b81514e232aea6a38138f458392db"
 dependencies = [
  "aead",
  "aes",
@@ -8055,7 +8057,7 @@ dependencies = [
 [[package]]
 name = "ssh-key"
 version = "0.7.0-rc.12"
-source = "git+https://github.com/akram/rust-ssh-key?branch=feat%2Fopenssl-pkcs8-and-keygen#b53af4a7a3ab6321523fe2073aaf723c6f829f96"
+source = "git+https://github.com/akram/rust-ssh-key?branch=feat%2Fopenssl-pkcs8-and-keygen#d032642a2e8b81514e232aea6a38138f458392db"
 dependencies = [
  "argon2",
  "bcrypt-pbkdf",
@@ -8284,10 +8286,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -8336,7 +8338,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "230a1b821ccbd75b185820a1f1ff7b14d21da1e442e22c0863ea5f08771a8874"
 dependencies = [
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -9392,7 +9394,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
