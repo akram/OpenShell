@@ -148,7 +148,6 @@ def main() -> None:
             root / "documented-exceptions",
             [
                 edge("openshell-server", "rsa", "dev-dependencies"),
-                edge("openshell-driver-vault", "sha2"),
                 edge("policy-test-app", "russh"),
                 edge("russh", "aes"),
                 edge("policy-test-app", "rustls"),
