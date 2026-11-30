@@ -214,5 +214,27 @@ actually built) against
 (ground truth for the feature-gated dependency graph); don't rely on the raw
 check-payload finding list alone for `openshell-gateway`-specific conclusions.
 
+### Pinned SSH negotiation algorithms (RHOAIENG-97009)
+
+Both production russh endpoints pin an explicit `Preferred` algorithm list
+instead of russh's backend-dependent default menu (whose effective content
+differs between the aws-lc-rs and OpenSSL backends of the russh fork): the
+sandbox SSH server (`ssh_server_init` in `openshell-supervisor-process`) and
+the gateway exec-relay client (`exec_ssh_client_config` in `openshell-server`).
+The two lists are identical and must stay in sync.
+
+The pinned set is the intersection of what both russh backends implement,
+restricted to a defensible FIPS posture: AES-GCM/CTR ciphers and SHA-2 MACs
+only; KEX limited to the ML-KEM hybrid (`mlkem768x25519-sha256`, acceptable
+under NIST IR 8547's hybrid-key-establishment guidance) and the NIST ECDH
+curves; host-key algorithms limited to Ed25519, ECDSA-NIST, and RSA-SHA2.
+
+Known deviation: the host keys the gateway issues are Ed25519, which is not
+an approved FIPS algorithm. Ed25519 therefore remains in the offered host-key
+list (excluding it would break the server, since `parse_host_key` only accepts
+Ed25519 host keys). Migrating host-key issuance to ECDSA-NIST or RSA is
+separate follow-up work; until then this deviation is intentional and
+contained to that list entry.
+
 Implementation details and extension APIs live in the
 [crypto crate README](README.md).
