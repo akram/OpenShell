@@ -184,19 +184,27 @@ For `openshell-gateway` built with `crypto-openssl`, as of this investigation:
   `crypto-aws-lc` pattern as `openshell-gateway` would remove this
   cross-contamination entirely, in addition to being its own separate FIPS
   work for that binary -- deferred, not done as part of this investigation.
-- **Confirmed real** (present in the build log, genuinely linked):
-  `aes`, `aes-gcm`, `aws-lc-rs`, `aws-lc-sys`, `cbc`, `ctr`, `hmac`, `md-5`,
-  `rsa`, `sha1`, `sha2`, `sha3`. `aws-lc-rs`/`aws-lc-sys` come from
+- **Confirmed real** (genuinely linked into the `crypto-openssl` gateway
+  build, verified against its `cargo tree`): `aws-lc-rs`, `aws-lc-sys`,
+  `hmac`, `md-5`, `sha2`. `aws-lc-rs`/`aws-lc-sys` come from `jsonwebtoken`
+  (default provider behind the `jsonwebtoken-openssl` adapter), `rcgen`,
   `spiffe/jwt-verify-aws-lc-rs`, `kube`'s `rustls-tls` (which couples to
   `aws-lc-rs` internally), and `sqlx`'s `_tls-rustls-aws-lc-rs` -- all
   independent of `russh`/`ssh-key`. `md-5` comes from `sqlx-postgres`
-  (PostgreSQL wire-protocol MD5 auth), also independent. `aes`/`aes-gcm`/
-  `cbc` come via `pkcs5`'s PBES2 (password-protected PKCS#8 file
-  encryption, `encode_pkcs8_encrypted`), a different code path from the
-  `aes*-gcm@openssh.com` SSH wire cipher that already has an OpenSSL
-  backend. `rsa` is still a direct dependency of both `russh` and
-  `ssh-key`: RSA signing goes through OpenSSL, but PKCS#1 component
-  parsing/storage for `RsaKeypair` does not yet.
+  (PostgreSQL wire-protocol MD5 auth); `sha2` and `hmac` (via `hkdf`)
+  come from the `sqlx` fork as well -- also independent.
+- **Resolved** (previously in this list, no longer in the `crypto-openssl`
+  gateway graph): `rsa`, `pkcs1`, `aes`, `aes-gcm`, `cbc`, `ctr`, `sha1`,
+  `sha3`. The `russh` fork now parses PKCS#1 RSA keys through libcrypto
+  (`d2i_RSAPrivateKey`) instead of the RustCrypto `pkcs1` crate, and its
+  `openssl` feature no longer forwards the `rsa`/`pkcs1`/`pkcs5`
+  RustCrypto chain (`pkcs5`'s PBES2 was the source of the `aes`/`cbc`
+  entries; `sha3` left with `ml-kem/openssl`; `sha1`'s last gateway
+  consumer was the non-OpenSSL `hmac-sha1` path). `RsaKeypair` storage is
+  plain `Mpint` bytes (no cryptography), and all RSA crypto -- keygen,
+  sign, verify, PKCS#8/PKCS#1 reading -- goes through OpenSSL. The
+  `rsa` row in the first-party exception table above is unrelated: it is a
+  development dependency of `openshell-server` for OIDC test keys.
 
 To check whether a given crate is genuinely compiled into `openshell-gateway`
 rather than an artifact of this scoping gap, cross-reference the Kaniko/cargo
