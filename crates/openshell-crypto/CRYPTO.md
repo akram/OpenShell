@@ -184,15 +184,30 @@ For `openshell-gateway` built with `crypto-openssl`, as of this investigation:
   `crypto-aws-lc` pattern as `openshell-gateway` would remove this
   cross-contamination entirely, in addition to being its own separate FIPS
   work for that binary -- deferred, not done as part of this investigation.
-- **Confirmed real** (genuinely linked into the `crypto-openssl` gateway
-  build, verified against its `cargo tree`): `aws-lc-rs`, `aws-lc-sys`,
-  `hmac`, `md-5`, `sha2`. `aws-lc-rs`/`aws-lc-sys` come from `jsonwebtoken`
-  (default provider behind the `jsonwebtoken-openssl` adapter), `rcgen`,
-  `spiffe/jwt-verify-aws-lc-rs`, `kube`'s `rustls-tls` (which couples to
-  `aws-lc-rs` internally), and `sqlx`'s `_tls-rustls-aws-lc-rs` -- all
-  independent of `russh`/`ssh-key`. `md-5` comes from `sqlx-postgres`
-  (PostgreSQL wire-protocol MD5 auth); `sha2` and `hmac` (via `hkdf`)
-  come from the `sqlx` fork as well -- also independent.
+- **Resolved as cargo-tree dev-dependency artifacts** (previously listed
+  here as "confirmed real"): `aws-lc-rs`, `aws-lc-sys`, `hmac`, `md-5`,
+  `sha2` are absent from the `crypto-openssl` gateway's production graph.
+  The earlier attribution came from `cargo tree` runs using default edge
+  selection, which includes the selected package's dev-dependencies:
+  `openshell-gateway`'s dev-dependencies enable `openshell-crypto/aws-lc`,
+  whose feature fan-out (`rcgen/aws_lc_rs`, `kube?/rustls-tls`,
+  `sqlx?/tls-rustls-aws-lc-rs`, `jsonwebtoken/aws_lc_rs`,
+  `rustls/aws_lc_rs`, `spiffe?/jwt-verify-aws-lc-rs`) lights `aws-lc-rs`
+  up across the entire displayed graph. `cargo build` never compiles
+  dev-dependencies: with `-e normal` none of those crates appear, and the
+  ubi-fips build log confirms it (no `Compiling` line for any of them,
+  nor for `ring`; the binary links the system `libssl`/`libcrypto`). In
+  that production graph `jsonwebtoken` is compiled with no built-in
+  provider (the `jsonwebtoken-openssl` adapter supplies it), `rcgen`
+  without a crypto backend, `rustls` with `rustls-openssl` as its
+  provider, and `kube`/`reqwest`/`sqlx`/`spiffe` on their OpenSSL-linked
+  paths. Audit production graphs with `cargo tree -e normal` (and
+  `--target all` when platform-specific dependencies matter), not with
+  default edge selection.
+- `md5` v0.8 (not the RustCrypto `md-5`) does remain in the graph via
+  the `russh` fork: legacy OpenSSL PEM `DEK-Info` key derivation for
+  password-protected keys, with the AES step routed through OpenSSL on
+  that backend (see the fork's `keys/format/pkcs5.rs`).
 - **Resolved** (previously in this list, no longer in the `crypto-openssl`
   gateway graph): `rsa`, `pkcs1`, `aes`, `aes-gcm`, `cbc`, `ctr`, `sha1`,
   `sha3`. The `russh` fork now parses PKCS#1 RSA keys through libcrypto
@@ -210,9 +225,11 @@ To check whether a given crate is genuinely compiled into `openshell-gateway`
 rather than an artifact of this scoping gap, cross-reference the Kaniko/cargo
 build log's `Compiling <crate> v<version>` lines (ground truth for what was
 actually built) against
-`cargo tree -p openshell-gateway --no-default-features --features "telemetry,in-tree-compute-drivers,crypto-openssl"`
-(ground truth for the feature-gated dependency graph); don't rely on the raw
-check-payload finding list alone for `openshell-gateway`-specific conclusions.
+`cargo tree -p openshell-gateway --no-default-features --features "telemetry,in-tree-compute-drivers,crypto-openssl" -e normal`
+(ground truth for the feature-gated production dependency graph; `-e normal`
+excludes dev-dependencies, which default edge selection includes); don't rely
+on the raw check-payload finding list alone for
+`openshell-gateway`-specific conclusions.
 
 ### Pinned SSH negotiation algorithms (RHOAIENG-97009)
 
