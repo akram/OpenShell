@@ -106,7 +106,7 @@ is migrated or deleted.
 
 | Dependency | Allowed application crates | Classification |
 | --- | --- | --- |
-| `sha2` | `openshell-driver-vm`, `openshell-supervisor-network` | Artifact integrity and DNS policy binding; security-sensitive migration remains required. The outer-fence evidence digest in `openshell-isolation-interface` that used to share this row migrated to `openshell_crypto::sha256` (RHOAIENG-97009); that crate's `sha2` wrapper exception is removed. |
+| `sha2` | `openshell-driver-vm`, `openshell-supervisor-network` | Artifact integrity and DNS policy binding; security-sensitive migration remains required. The outer-fence evidence digest in `openshell-isolation-interface` that used to share this row migrated to `openshell_crypto::sha256` (RHAI-131300); that crate's `sha2` wrapper exception is removed. |
 | `sha2` | `openshell-supervisor-process` | Diagnostic debug-token fingerprints. |
 | `rsa` | `openshell-server` | Development dependency for OIDC test keys. Cargo-deny cannot restrict a wrapper exception to development dependencies. |
 | `sha1` | `openshell-supervisor-network` | WebSocket accept-handshake hashing, a protocol requirement rather than cryptographic authentication. |
@@ -156,7 +156,7 @@ OpenSSL protocol adapters also have infallible callbacks and provider-ownership
 limitations documented in the crate README; backend tests do not resolve those
 deployment requirements.
 
-### check-payload / cargo-auditable workspace scoping (RHOAIENG-97009)
+### check-payload / cargo-auditable workspace scoping (RHAI-131300)
 
 `cargo auditable build`'s embedded SBOM (what `check-payload scan`'s "rust
 binary uses bundled crypto" finding reads) reflects the whole workspace's
@@ -231,7 +231,7 @@ excludes dev-dependencies, which default edge selection includes); don't rely
 on the raw check-payload finding list alone for
 `openshell-gateway`-specific conclusions.
 
-### Pinned SSH negotiation algorithms (RHOAIENG-97009)
+### Pinned SSH negotiation algorithms (RHAI-131300)
 
 Both production russh endpoints pin an explicit `Preferred` algorithm list
 instead of russh's backend-dependent default menu (whose effective content
@@ -246,12 +246,18 @@ only; KEX limited to the ML-KEM hybrid (`mlkem768x25519-sha256`, acceptable
 under NIST IR 8547's hybrid-key-establishment guidance) and the NIST ECDH
 curves; host-key algorithms limited to Ed25519, ECDSA-NIST, and RSA-SHA2.
 
-Known deviation: the host keys the gateway issues are Ed25519, which is not
-an approved FIPS algorithm. Ed25519 therefore remains in the offered host-key
-list (excluding it would break the server, since `parse_host_key` only accepts
+Known deviation: the host keys the gateway issues are Ed25519. EdDSA is not
+on the RHEL 9 OpenSSL FIPS 140-3 module's approved-algorithms list, so this
+is an algorithm-approval gap, not a module-routing one: the Ed25519 sign and
+verify operations themselves run inside the validated modules (the system
+OpenSSL in the `crypto-openssl` gateway build, aws-lc in the supervisor),
+and `ed25519-dalek` is absent from the gateway's production graph (the
+check-payload flag on it is the workspace-scoping false positive described
+above). Ed25519 therefore remains in the offered host-key list (excluding it
+would break the server, since `parse_host_key` only accepts unencrypted
 Ed25519 host keys). Migrating host-key issuance to ECDSA-NIST or RSA is
 separate follow-up work; until then this deviation is intentional and
-contained to that list entry.
+contained to host-key authentication.
 
 Implementation details and extension APIs live in the
 [crypto crate README](README.md).
