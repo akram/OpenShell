@@ -213,17 +213,17 @@ opt-level = 3
 # 0.7.0-rc.12 (`=` requirement in russh/Cargo.toml), so the ssh-key fork is
 # rebased on that exact upstream tag.
 [patch.crates-io]
-russh = { git = "https://github.com/akram/russh", branch = "feat/optional-openssl-gcm-backend" }
-ssh-key = { git = "https://github.com/akram/rust-ssh-key", branch = "feat/openssl-pkcs8-and-keygen" }
+russh = { git = "https://github.com/redhat-openshell/russh", branch = "feat/optional-openssl-gcm-backend" }
+ssh-key = { git = "https://github.com/redhat-openshell/rust-ssh-key", branch = "feat/openssl-pkcs8-and-keygen" }
 # ssh-key depends on ssh-cipher as a plain crates.io version requirement (no
 # in-repo `path`, even though both live in the same rust-ssh-key workspace),
 # so it needs its own patch entry to pick up the same fork/branch.
-ssh-cipher = { git = "https://github.com/akram/rust-ssh-key", branch = "feat/openssl-pkcs8-and-keygen" }
+ssh-cipher = { git = "https://github.com/redhat-openshell/rust-ssh-key", branch = "feat/openssl-pkcs8-and-keygen" }
 # Adds `jwt-verify-openssl`: no jsonwebtoken crypto backend compiled in, so
 # aws-lc-rs is not pulled in just for spiffe's JWT-SVID verification. The
 # embedder (openshell-gateway) installs its own OpenSSL-backed
 # jsonwebtoken::crypto::CryptoProvider before any JWT op can run.
-spiffe = { git = "https://github.com/akram/rust-spiffe", branch = "feat/jwt-verify-openssl" }
+spiffe = { git = "https://github.com/redhat-openshell/rust-spiffe", branch = "feat/jwt-verify-openssl" }
 # Adds `openssl`/`md5-rust-crypto` to sqlx-postgres (unmodified otherwise,
 # based directly on the upstream v0.9.0 tag): the legacy postgres `md5`
 # password-authentication method hardcoded a non-optional RustCrypto md-5
@@ -233,29 +233,29 @@ spiffe = { git = "https://github.com/akram/rust-spiffe", branch = "feat/jwt-veri
 # sqlx-postgres on top of that creates a second, separately-resolved
 # instance that doesn't unify features with the one reached through sqlx
 # (silently drops the forwarded openssl/md5-rust-crypto feature).
-sqlx = { git = "https://github.com/akram/sqlx", branch = "feat/openssl-md5-password" }
+sqlx = { git = "https://github.com/redhat-openshell/sqlx", branch = "feat/openssl-md5-password" }
 # Adds `openssl`/`ws-rust-crypto` to axum's `ws` feature: the WebSocket
 # Sec-WebSocket-Accept handshake hash hardcoded a non-optional RustCrypto
 # sha1 dependency with no feature to avoid it, and `tokio-tungstenite`'s
 # own default features pulled in a second, separate sha1 (via its own
 # `handshake` feature) that axum's shipped code never actually needs.
-axum = { git = "https://github.com/akram/axum", branch = "feat/openssl-ws-accept" }
+axum = { git = "https://github.com/redhat-openshell/axum", branch = "feat/openssl-ws-accept" }
 # Adds `openssl`/`sha3-rust-crypto` to ml-kem's G/H/J/PRF/XOF (FIPS 203's
 # own SHA3-512/256/SHAKE256/SHAKE128 auxiliary functions, used by russh's
 # mlkem768x25519-sha256 hybrid KEX): routes them through OpenSSL instead
 # of the RustCrypto sha3/shake crates, which had no feature to avoid them.
-ml-kem = { git = "https://github.com/akram/KEMs", branch = "feat/openssl-sha3-shake" }
+ml-kem = { git = "https://github.com/redhat-openshell/KEMs", branch = "feat/openssl-sha3-shake" }
 # Bumps sha1 from upstream's own 0.10 pin to the 0.11 generation used
 # throughout the other forks above (RHOAIENG-97009): axum's own
 # `ws-rust-crypto` sha1 (bumped alongside this one, same reasoning) and
 # tungstenite's own internal handshake sha1 (this one, reached both
 # through axum's tokio-tungstenite dependency and OpenShell's own direct
 # one, bumped to 0.29 above to unify on a single tungstenite instance).
-tungstenite = { git = "https://github.com/akram/tungstenite-rs", branch = "feat/openssl-sha1-unify" }
+tungstenite = { git = "https://github.com/redhat-openshell/tungstenite-rs", branch = "feat/openssl-sha1-unify" }
 # Bumps sha1 from upstream's own 0.10 pin to 0.11 (RHOAIENG-97009): `headers`
 # (reached transitively via kube-client -> hyper-http-proxy, for the
 # Kubernetes compute driver's HTTP-proxy support) hardcodes the same
 # `Sec-WebSocket-Accept` sha1 computation as axum/tungstenite above, with
 # no feature to avoid it. This was the final remaining sha1 0.10 source
 # once axum/tungstenite/russh/ssh-key were all unified on 0.11.
-headers = { git = "https://github.com/akram/headers", branch = "feat/openssl-sha1-unify" }
+headers = { git = "https://github.com/redhat-openshell/headers", branch = "feat/openssl-sha1-unify" }
